@@ -22,9 +22,24 @@
     <h2>Visualizza tutte le Playlist</h2>
 
     <button onclick="caricaPlaylists()">Carica Playlist</button>
+    <br></br>
 
     <!-- Il risultato della visualizzazione verrà mostrato qui -->
-    <ul id="playlist-list"></ul>
+    <table border="1" id="playlist-table" style="display: none;">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Titolo</th>
+            <th>Autore</th>
+            <th>Categoria</th>
+        </tr>
+    </thead>
+
+    <tbody id="playlist-list">
+    </tbody>
+
+    </table>
 
     <hr>    <!-- ----------------------------------------------------- -->
 
@@ -93,6 +108,24 @@
     <br><br>
 
     <ul id="playlist-video-list"></ul>
+
+    <hr><!-- ----------------------------------------------------- -->
+
+    <h2>Aggiungi Video a una Playlist</h2>
+
+    <input type="number" id="new-video-playlist-id" placeholder="ID Playlist">
+    <input type="text" id="new-video-title" placeholder="Titolo">
+    <input type="number" id="new-video-duration" placeholder="Durata">
+
+    <select id="new-video-level">
+        <option value="BEGINNER">BEGINNER</option>
+        <option value="INTERMEDIATE">INTERMEDIATE</option>
+        <option value="SENIOR">SENIOR</option>
+    </select>
+
+    <button onclick="aggiungiVideo()">Aggiungi Video</button>
+
+    <div id="new-video-result"></div>
 
     <!-- ----------------------------------------------------- -->
 

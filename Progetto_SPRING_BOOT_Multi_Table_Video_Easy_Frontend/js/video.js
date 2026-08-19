@@ -16,6 +16,10 @@ async function caricaVideos() {
     // in un array di oggetti JavaScript
     const videos = await response.json();
 
+    const tabella = document.getElementById("video-table");
+    // Mostra la tabella solo dopo il click
+    tabella.style.display = "table";
+
     // Recupera la lista HTML
     const lista = document.getElementById("video-list");
 
@@ -25,18 +29,29 @@ async function caricaVideos() {
     // Per ogni Video ricevuto
     videos.forEach(video => {
 
-        // Crea un elemento <li>
-        const elemento = document.createElement("li");
+        // Crea una nuova riga della tabella
+        const riga = document.createElement("tr");
 
-        // Inserisce i dati del Video
-        elemento.textContent =
-            video.id + " - " +
-            video.title + " - " +
-            video.durationMinutes + " minuti - " +
-            video.level;
+        // Crea le celle
+        const cellaId = document.createElement("td");
+        const cellaTitolo = document.createElement("td");
+        const cellaDurata = document.createElement("td");
+        const cellaLivello = document.createElement("td");
 
-        // Aggiunge il Video alla lista
-        lista.appendChild(elemento);
+        // Inserisce i dati del Video nelle celle
+        cellaId.textContent = video.id;
+        cellaTitolo.textContent = video.title;
+        cellaDurata.textContent = video.durationMinutes + " minuti";
+        cellaLivello.textContent = video.level;
+
+        // Inserisce le celle nella riga
+        riga.appendChild(cellaId);
+        riga.appendChild(cellaTitolo);
+        riga.appendChild(cellaDurata);
+        riga.appendChild(cellaLivello);
+
+        // Inserisce la riga nella tabella
+        lista.appendChild(riga);
     });
 }
 

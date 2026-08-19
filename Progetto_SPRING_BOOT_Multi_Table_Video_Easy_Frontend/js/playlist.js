@@ -9,33 +9,45 @@ const API_PLAYLISTS = "http://localhost:8080/api/playlists";
 
 async function caricaPlaylists() {
 
-    // Esegue GET http://localhost:8080/api/playlists
     const response = await fetch(API_PLAYLISTS);
 
-    // Converte il JSON ricevuto dal backend
-    // in un array di oggetti JavaScript
     const playlists = await response.json();
 
-    // Recupera la lista HTML
+    const tabella = document.getElementById("playlist-table");
+    // Mostra la tabella solo dopo il click
+    tabella.style.display = "table";
+
+    // Adesso playlist-list è il <tbody> della tabella
     const lista = document.getElementById("playlist-list");
 
-    // Svuota la lista per evitare duplicati
+    // Svuota le vecchie righe
     lista.innerHTML = "";
 
-    // Per ogni Playlist ricevuta
     playlists.forEach(playlist => {
 
-        // Crea un elemento <li>
-        const elemento = document.createElement("li");
+        // Crea una riga della tabella
+        const riga = document.createElement("tr");
 
-        // Inserisce i dati della Playlist
-        elemento.textContent =
-            playlist.id + " - " +
-            playlist.title + " - " +
-            playlist.author;
+        // Crea le quattro celle
+        const cellaId = document.createElement("td");
+        const cellaTitolo = document.createElement("td");
+        const cellaAutore = document.createElement("td");
+        const cellaCategoria = document.createElement("td");
 
-        // Aggiunge l'elemento alla lista
-        lista.appendChild(elemento);
+        // Inserisce i dati nelle celle
+        cellaId.textContent = playlist.id;
+        cellaTitolo.textContent = playlist.title;
+        cellaAutore.textContent = playlist.author;
+        cellaCategoria.textContent = playlist.category;
+
+        // Inserisce le celle nella riga
+        riga.appendChild(cellaId);
+        riga.appendChild(cellaTitolo);
+        riga.appendChild(cellaAutore);
+        riga.appendChild(cellaCategoria);
+
+        // Inserisce la riga nella tabella
+        lista.appendChild(riga);
     });
 }
 
@@ -263,5 +275,43 @@ async function caricaVideoPlaylist() {
             "Playlist non trovata";
 
         lista.appendChild(elemento);
+    }
+}
+
+async function aggiungiVideo() {
+
+    const playlistId =
+        document.getElementById("new-video-playlist-id").value;
+
+    const video = {
+        title: document.getElementById("new-video-title").value,
+        durationMinutes: Number(
+            document.getElementById("new-video-duration").value
+        ),
+        level: document.getElementById("new-video-level").value
+    };
+
+    const response = await fetch(
+        API_PLAYLISTS + "/" + playlistId + "/videos",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(video)
+        }
+    );
+
+    const risultato =
+        document.getElementById("new-video-result");
+
+    if (response.ok) {
+        risultato.textContent =
+            "Video inserito correttamente";
+    } else {
+        risultato.textContent =
+            "Errore: Playlist non trovata o dati non validi";
     }
 }
