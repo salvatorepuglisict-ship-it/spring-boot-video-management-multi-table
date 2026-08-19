@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestione Playlist</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <h1>Gestione Playlist</h1>
+
+    <a href="index.html">
+        <button>Torna alla Home</button>
+    </a>
+
+    <!-- hr Serve per separare le sezioni -->
+    <hr> <!-- ----------------------------------------------------- -->
+   
+    <h2>Visualizza tutte le Playlist</h2>
+
+    <button onclick="caricaPlaylists()">Carica Playlist</button>
+
+    <!-- Il risultato della visualizzazione verrà mostrato qui -->
+    <ul id="playlist-list"></ul>
+
+    <hr>    <!-- ----------------------------------------------------- -->
+
+
+    <h2>Cerca Playlist per ID</h2>
+
+    <input type="number" id="playlist-id" placeholder="ID Playlist">
+
+    <button onclick="caricaPlaylistById()">Cerca Playlist</button>
+
+    <br><br>
+
+    <!-- Il risultato della ricerca verrà visualizzato qui -->
+    <div id="playlist-result"></div>
+
+    <hr><!-- ----------------------------------------------------- -->
+
+
+    <h2>Crea Playlist</h2>
+
+    <input type="text" id="title" placeholder="Titolo">
+    <input type="text" id="author" placeholder="Autore">
+    <input type="text" id="category" placeholder="Categoria">
+
+    <button onclick="creaPlaylist()">Crea Playlist</button>
+
+    <hr> <!-- ----------------------------------------------------- -->
+
+
+    <h2>Modifica Playlist</h2>
+
+    <input type="number" id="update-id" placeholder="ID Playlist">
+    <input type="text" id="update-title" placeholder="Nuovo Titolo">
+    <input type="text" id="update-author" placeholder="Nuovo Autore">
+    <input type="text" id="update-category" placeholder="Nuova Categoria">
+
+    <button onclick="modificaPlaylist()">Modifica Playlist</button>
+
+    <br><br>
+
+    <!-- Il risultato della modifica verrà visualizzato qui -->
+    <div id="update-result"></div>
+
+    <hr><!-- ----------------------------------------------------- -->
+
+
+    <h2>Elimina Playlist</h2>
+
+    <input type="number" id="delete-id" placeholder="ID Playlist">
+
+    <button onclick="eliminaPlaylist()">Elimina Playlist</button>
+
+    <br><br>
+
+    <! -- Il risultato dell'eliminazione verrà visualizzato qui -->
+    <div id="delete-result"></div>
+
+    <hr><!-- ----------------------------------------------------- -->
+    
+    <h2>Visualizza i Video di una Playlist</h2>
+
+    <input type="number" id="playlist-video-id" placeholder="ID Playlist">
+
+    <button onclick="caricaVideoPlaylist()">Carica Video Playlist</button>
+
+    <br><br>
+
+    <ul id="playlist-video-list"></ul>
+
+    <!-- ----------------------------------------------------- -->
+
+    <!-- Il codice JavaScript di questa pagina si trova nel file js/playlist.js.-->
+    <script src="js/playlist.js"></script>
+
+</body>
+
+</html>

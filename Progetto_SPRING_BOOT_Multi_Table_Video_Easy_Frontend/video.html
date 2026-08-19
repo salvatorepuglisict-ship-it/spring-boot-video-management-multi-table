@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestione Video</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <h1>Gestione Video</h1>
+
+    <a href="index.html">
+        <button>Torna alla Home</button>
+    </a>
+
+    <hr><!-- ----------------------------------------------------- -->
+
+
+    <h2>Visualizza tutti i Video</h2>
+
+    <button onclick="caricaVideos()">Carica Video</button>
+
+    <ul id="video-list"></ul>
+
+    <hr><!-- ----------------------------------------------------- -->
+
+
+    <h2>Cerca Video per ID</h2>
+
+    <input type="number" id="video-id" placeholder="ID Video">
+
+    <button onclick="caricaVideoById()">Cerca Video</button>
+
+    <br><br>
+
+    <!-- Il risultato della ricerca verrà visualizzato qui -->
+    <div id="video-result"></div>
+
+    <hr><!-- ----------------------------------------------------- -->
+
+
+    <h2>Modifica Video</h2>
+
+    <input type="number" id="update-video-id" placeholder="ID Video">
+
+    <input type="text" id="update-video-title" placeholder="Nuovo Titolo">
+
+    <input type="number" id="update-video-duration" placeholder="Nuova Durata">
+
+    <select id="update-video-level">
+        <option value="BEGINNER">BEGINNER</option>
+        <option value="INTERMEDIATE">INTERMEDIATE</option>
+        <option value="SENIOR">SENIOR</option>
+    </select>
+
+    <button onclick="modificaVideo()">Modifica Video</button>
+
+    <br><br>
+
+    <!-- Il risultato della modifica verrà visualizzato qui -->
+    <div id="update-video-result"></div>
+
+    <hr><!-- ----------------------------------------------------- -->
+
+    <h2>Elimina Video</h2>
+
+    <input type="number" id="delete-video-id" placeholder="ID Video">
+
+    <button onclick="eliminaVideo()">Elimina Video</button>
+
+    <br><br>
+
+    <!-- Il risultato dell'eliminazione verrà visualizzato qui -->
+    <div id="delete-video-result"></div>
+
+    <script src="js/video.js"></script>
+
+</body>
+
+</html>
